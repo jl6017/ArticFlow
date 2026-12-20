@@ -14,8 +14,25 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
   <style>
-    #viewer-canvas { width: 100%; height: 480px; border-radius: 10px; background: #fafafa; }
-    .viewer-btn.is-active { background-color: #363636; color: #fff; }
+    :root { --accent: #2f6fde; }
+    body { color: #2b2b2b; }
+    a { color: var(--accent); }
+    .section { padding: 2.5rem 1.5rem; }
+    .narrow { max-width: 780px; margin-left: auto; margin-right: auto; }
+    .publication-title { font-size: 34px !important; line-height: 1.25; max-width: 820px; margin: 0 auto 1rem !important; }
+    .publication-authors, .publication-authors a { color: var(--accent) !important; }
+    .affil { color: #555 !important; }
+    .venue { color: #2b2b2b !important; font-weight: 700; letter-spacing: .02em; }
+    .section-title { font-family: 'Google Sans', sans-serif; font-size: 1.6rem; font-weight: 700; text-align: center; margin-bottom: .75rem; }
+    .lede { text-align: center; color: #555; max-width: 780px; margin: 0 auto 1.25rem; }
+    #viewer-canvas { width: 100%; height: 400px; border-radius: 12px; background: #fff; border: 1px solid #e6e6e6; overflow: hidden; }
+    .viewer-btn { border-radius: 999px !important; }
+    .viewer-btn.is-active { background-color: var(--accent); border-color: var(--accent); color: #fff; }
+    .fig { display: block; width: 100%; margin: 0 auto; }
+    .fig-label { font-family: 'Google Sans', sans-serif; font-weight: 700; text-align: center; margin: 1.5rem 0 .4rem; }
+    .fig-label small { font-weight: 400; color: #777; }
+    pre { border-radius: 10px; font-size: .85rem; }
+    .footer { padding: 2rem 1.5rem; }
   </style>
 </head>
 <body>
@@ -27,17 +44,23 @@
         <div class="column has-text-centered">
           <h1 class="title is-1 publication-title">ArticFlow: Action-Conditioned Flow Matching for Skeleton-Free Articulated Generation</h1>
           <div class="is-size-5 publication-authors">
-            <span class="author-block"><a href="https://www.creativemachineslab.com/">Jiong Lin</a>,</span>
+            <span class="author-block"><a href="https://jl6017.github.io/">Jiong Lin</a>,</span>
             <span class="author-block">Jinchen Ruan,</span>
             <span class="author-block"><a href="https://www.hodlipson.com/">Hod Lipson</a></span>
           </div>
-          <div class="is-size-5 publication-authors"><span class="author-block">Columbia University</span></div>
-          <div class="is-size-4 publication-authors"><span class="author-block has-text-weight-bold">CoRL 2026</span></div>
+          <div class="is-size-6 affil"><a class="affil" href="https://www.creativemachineslab.com/">Creative Machines Lab, Columbia University</a></div>
+          <div class="is-size-5 venue" style="margin-top:.4rem;">CoRL 2026</div>
           <div class="column has-text-centered">
             <div class="publication-links">
               <span class="link-block">
+                <a href="https://arxiv.org/pdf/2511.17883" class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span></a></span>
+              <span class="link-block">
                 <a href="https://arxiv.org/abs/2511.17883" class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon"><i class="ai ai-arxiv"></i><i class="fas fa-file-pdf"></i></span><span>arXiv</span></a></span>
+                  <span class="icon"><i class="fas fa-file-lines"></i></span><span>arXiv</span></a></span>
+              <span class="link-block">
+                <a href="#video" class="button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-video"></i></span><span>Video</span></a></span>
               <span class="link-block">
                 <a href="https://github.com/jl6017/ArticFlow" class="external-link button is-normal is-rounded is-dark">
                   <span class="icon"><i class="fab fa-github"></i></span><span>Code</span></a></span>
@@ -51,50 +74,22 @@
 
 <section class="hero teaser">
   <div class="container is-max-desktop">
-    <div class="hero-body">
-      <video id="teaser" autoplay muted loop playsinline controls style="display:block;margin:0 auto;max-width:100%;border-radius:10px;">
-        <source src="static/image/af_video.mp4" type="video/mp4">
+    <div class="hero-body" style="padding-bottom:1.5rem;">
+      <video autoplay muted loop playsinline style="display:block;margin:0 auto;width:100%;border-radius:12px;">
+        <source src="static/image/af_teaser.mp4" type="video/mp4">
       </video>
-      <h2 class="subtitle has-text-centered">
-        Supplementary video: action-conditioned generation across five categories —
-        every shape a <b>generated point cloud</b>, every motion a commanded action.
-      </h2>
+      <p class="lede" style="margin-top:.75rem;">Generated point clouds: noise to shape (left), and the same model driven by joint commands (right).</p>
     </div>
   </div>
 </section>
 
 <section class="section">
   <div class="container is-max-desktop">
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Abstract</h2>
-        <div class="content has-text-justified">
-          <p>Generating articulated 3D objects, from everyday tools like pliers and eyeglasses to
-          robotic arms and quadrupeds, requires modeling both geometric diversity and kinematic
-          constraints — a challenge that existing point-cloud generators ignore and prior
-          articulated methods address by assuming predefined kinematic skeletons. We propose
-          <b>ArticFlow</b>, a flow-matching framework that learns a controllable velocity field
-          from noise to target point sets under explicit action control. ArticFlow couples
-          (i) a latent flow that transports noise to a shape-prior code and (ii) a point flow
-          that transports points conditioned on the action and the shape prior. On
-          PartNet-Mobility and MuJoCo Menagerie, a single model per category synthesizes novel
-          shapes via latent interpolation and produces kinematically consistent deformations
-          under unseen actions. Generated point clouds further chain into a
-          point-cloud-to-URDF pipeline, closing the loop from skeleton-free generation to
-          simulation and policy training.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Interactive: generated point clouds in 4D</h2>
-    <p class="has-text-centered" style="margin-bottom: 1rem;">
+    <h2 class="section-title">Interactive: generated point clouds in 4D</h2>
+    <p class="lede">
       Each frame is an <b>independent sampling</b> of the model conditioned on its action command
       (shape latent fixed, one action dimension swept) &mdash; no point correspondence and no temporal
-      interpolation, exactly as in kinematic simulation. Drag to orbit, scroll to zoom.
+      interpolation, exactly as in kinematic simulation. Drag to orbit.
     </p>
     <div class="buttons is-centered" id="seq-buttons">
       <button class="button viewer-btn is-active" data-seq="dog_shoulder">Quadruped &middot; shoulder</button>
@@ -108,34 +103,69 @@
 </section>
 
 <section class="section">
-  <div class="container is-max-desktop content">
-    <h2 class="title is-3 has-text-centered">Two flows, one model per category</h2>
-    <p class="has-text-centered">A latent flow samples the shape-prior code; the point flow
-    transports noise to the posed shape, conditioned on the action and the shape prior.</p>
-    <img src="static/image/fig_concept.png" alt="Concept">
-    <h2 class="title is-3 has-text-centered" style="margin-top:2rem;">Generation: shape &times; action</h2>
-    <p class="has-text-centered">Holding the shape prior fixed produces kinematically consistent
-    deformations of the same instance; holding the action fixed varies appearance under the same
-    pose. Interpolating the shape latent yields novel instances.</p>
-    <img src="static/image/fig_gen.png" alt="Generation grid">
+  <div class="container is-max-desktop">
+    <h2 class="section-title">Abstract</h2>
+    <div class="content has-text-justified narrow">
+      <p>Generating articulated 3D objects, from everyday tools like pliers and eyeglasses to
+          robotic arms and quadrupeds, requires modeling both geometric diversity and kinematic
+          constraints — a challenge that existing point-cloud generators ignore and prior
+          articulated methods address by assuming predefined kinematic skeletons. We propose
+          <b>ArticFlow</b>, a flow-matching framework that learns a controllable velocity field
+          from noise to target point sets under explicit action control. ArticFlow couples
+          (i) a latent flow that transports noise to a shape-prior code and (ii) a point flow
+          that transports points conditioned on the action and the shape prior. On
+          PartNet-Mobility and MuJoCo Menagerie, a single model per category synthesizes novel
+          shapes via latent interpolation and produces kinematically consistent deformations
+          under unseen actions. Generated point clouds further chain into a
+          point-cloud-to-URDF pipeline, closing the loop from skeleton-free generation to
+          simulation and policy training.</p>
+    </div>
   </div>
 </section>
 
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="section-title">Two flows, one model per category</h2>
+    <p class="lede">A latent flow samples the shape-prior code; the point flow
+    transports noise to the posed shape, conditioned on the action and the shape prior.</p>
+    <img class="fig" src="static/image/fig_method.png" alt="Two-stage flow matching: (A) training and (B) sampling" style="max-width:820px;">
+  </div>
 </section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="section-title">Generation: shape &times; action</h2>
+    <p class="lede">Holding the shape prior fixed produces kinematically consistent
+    deformations of the same instance; holding the action fixed varies appearance under the same
+    pose. Interpolating the shape latent yields novel instances.</p>
+    <p class="fig-label">ArticFlow (ours) <small>&middot; columns: shape condition, rows: action condition</small></p>
+    <img class="fig" src="static/image/fig_gen_ours.png" alt="ArticFlow generation grid: quadrupeds, pliers and scissors under varying shape and action conditions">
+    <p class="fig-label">Baseline: PointFlow with action conditioning</p>
+    <img class="fig" src="static/image/fig_gen_baseline.png" alt="Baseline generation grid for the same conditions">
+  </div>
+</section>
+
+<section class="section" id="video">
+  <div class="container is-max-desktop">
+    <h2 class="section-title">Supplementary video</h2>
+    <p class="lede">Action-conditioned generation across five categories: every shape a
+    <b>generated point cloud</b>, every motion a commanded action.</p>
+    <video muted playsinline controls preload="metadata" style="display:block;margin:0 auto;width:100%;border-radius:12px;">
+      <source src="static/image/af_video.mp4" type="video/mp4">
+    </video>
+  </div>
+</section>
+
 
 <section class="section" id="BibTeX">
   <div class="container is-max-desktop content">
-    <h2 class="title">BibTeX</h2>
-    <pre><code>@misc{lin2025articflow,
-  title         = {ArticFlow: Generative Simulation of Articulated Mechanisms},
-  author        = {Lin, Jiong and Ruan, Jinchen and Lipson, Hod},
-  year          = {2025},
-  eprint        = {2511.17883},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.RO}
-}
-
-% CoRL 2026 camera-ready citation: coming soon</code></pre>
+    <h2 class="section-title" style="text-align:left;">BibTeX</h2>
+    <pre><code>@inproceedings{lin2026articflow,
+  title     = {ArticFlow: Action-Conditioned Flow Matching for Skeleton-Free Articulated Generation},
+  author    = {Lin, Jiong and Ruan, Jinchen and Lipson, Hod},
+  booktitle = {Conference on Robot Learning (CoRL)},
+  year      = {2026}
+}</code></pre>
   </div>
 </section>
 
@@ -155,18 +185,20 @@
 (function () {
   const container = document.getElementById("viewer-canvas");
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xfafafa);
-  const camera = new THREE.PerspectiveCamera(45, container.clientWidth / 480, 0.01, 100);
-  camera.position.set(0.9, 0.55, 0.9);
+  scene.background = new THREE.Color(0xffffff);
+  const camera = new THREE.PerspectiveCamera(45, container.clientWidth / 400, 0.01, 100);
+  camera.position.set(0.72, 0.44, 0.72);
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(window.devicePixelRatio);
-  renderer.setSize(container.clientWidth, 480);
+  renderer.setSize(container.clientWidth, 400);
   container.appendChild(renderer.domElement);
   const controls = new THREE.OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
+  controls.enableZoom = false;                      // keep the mouse wheel for page scrolling
+  controls.enablePan = false;
 
   const geom = new THREE.BufferGeometry();
-  const mat = new THREE.PointsMaterial({ size: 0.010, vertexColors: true });
+  const mat = new THREE.PointsMaterial({ size: 0.016, vertexColors: true });
   let points = null, frames = null, nPts = 0, nFrames = 0;
   let playing = true, t = 0;
   const FPS = 7.0;                                   // independent frames per second
@@ -236,9 +268,9 @@
     this.querySelector("i").className = playing ? "fas fa-pause" : "fas fa-play";
   });
   window.addEventListener("resize", () => {
-    camera.aspect = container.clientWidth / 480;
+    camera.aspect = container.clientWidth / 400;
     camera.updateProjectionMatrix();
-    renderer.setSize(container.clientWidth, 480);
+    renderer.setSize(container.clientWidth, 400);
   });
 
   loadSeq("dog_shoulder");
